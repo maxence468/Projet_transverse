@@ -1,0 +1,113 @@
+:root {
+    --header: #241438;
+    --logo: #FF79B0;
+    --sousTitre: #A13D85;
+    --nav: #FFD0A1;
+    --background: #FFF0F5;
+    --accent: #26C6C9;
+    --texte: #241438;
+    --blanc: #FFFFFF;
+    --borderSignal: #D9A5C5;
+    --detailSignal: #652D75;
+}
+
+.plan {
+    position: relative;
+    aspect-ratio: 5 / 4;
+}
+
+.plan img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.marqueur {
+    position: absolute;
+    translate: -50% -50%;
+    width: 15px;
+    height: 15px;
+    background-color: red;
+    border-radius: 50%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    
+}
+
+header {
+    margin: 0;
+    background-color: var(--header);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+}
+
+h1 {
+    color: var(--logo);
+}
+
+h2 {
+    color: var(--sousTitre);
+}
+
+a {
+    text-decoration: none;
+    color: var(--nav);
+}
+
+.container {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5dvw;
+    height: 100%;
+}
+
+.divPrincipale {
+    border: solid 1px var(--borderSignal);
+    margin-bottom: 1rem;
+    padding: 1rem;
+}
+
+.divPrincipale a {
+    background-color: var(--detailSignal);
+    padding: 5px;
+}
+
+select, textarea {
+    padding: 12px;
+    border: 1px solid var(--borderSignal);
+    background-color: var(--blanc);
+    color: var(--texte);
+    cursor: pointer;
+    width: 20rem;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+button {
+    background-color: var(--detailSignal);
+    color: var(--blanc);
+    border: none;
+    padding: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--header);
+}
+
+#divLabelUser p{
+    color: red;
+}

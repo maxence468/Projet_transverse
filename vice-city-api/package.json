@@ -1,0 +1,13 @@
+{
+  "name": "vice-city-report-api",
+  "version": "1.0.0",
+  "description": "API REST Vice City RepORT fournie pour le projet transverse 31 (front-end)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "reset": "node -e \"require('node:fs').rmSync('data/vice-city.db', { force: true })\" && node src/server.js"
+  }
+}

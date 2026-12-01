@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signaler un problème</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>Vice City</h1>
+        <a href="./index.html">Accueil</a>
+        <a href="./liste.html">Liste publique</a>
+    </header>
+    <div class="container">
+
+        <h2>Signaler un problème</h2>
+
+        <div id="divLabelUser"></div>
+        <form id="formSignalement">
+
+            <select name="categorie" id="categorie">
+                <option>-- Catégories --</option>
+            </select>
+
+            <select name="sousCategorie" id="sousCategorie">*
+                <option>-- Sous catégories --</option>
+            </select>
+
+            <label for="description">Description : </label>
+            <textarea type="text" name="description" id="description"></textarea>
+            <p id="compteurCar">0 / 1000 caractères</p>
+
+            <div class="plan" id="plan" tabindex="0">
+                <img id="plan-image" alt="Plan des quartiers de Vice City" src="http://localhost:3000/api/plan.svg">
+                <span class="marqueur" id="marqueur" hidden></span>
+            </div>
+
+
+            <button type="submit">Envoyer</button>
+        </form>
+
+
+        <div id="confirmation" hidden>
+            <h2>Signalement créé avec succès !</h2>
+            <p id="reference"></p>
+            <p id="codeSuivi"></p>
+            <button type="button" id="copierCode">
+                Copier le code de suivi
+            </button>
+        </div>
+    </div>
+</body>
+<script src="signaler.js" defer></script>
+
+</html>
