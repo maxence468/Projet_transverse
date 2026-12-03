@@ -73,6 +73,8 @@ a {
     border: solid 1px var(--borderSignal);
     margin-bottom: 1rem;
     padding: 1rem;
+    width: 65dvw;
+    flex-wrap: wrap
 }
 
 .divPrincipale a {
@@ -86,7 +88,7 @@ select, textarea {
     background-color: var(--blanc);
     color: var(--texte);
     cursor: pointer;
-    width: 20rem;
+    width: 60dvw;
 }
 
 form{

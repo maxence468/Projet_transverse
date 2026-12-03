@@ -1,0 +1,88 @@
+body {
+    margin: 1rem;
+}
+
+#container {
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#filtres {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#selects {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.select {
+    display: flex;
+    flex-direction: column;
+}
+
+#btnNav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+#listeService {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    width: 100%;
+    margin: 0;
+    gap: 10px;
+}
+
+@media (min-width:360px) {
+    #listeService {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 10px;
+    }
+}
+
+/* au dessus de 768px */
+@media (min-width:768px) {
+    #listeService {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 10px;
+    }
+}
+
+.service {
+    border: 1px solid black;
+    margin: 10px;
+    padding: 20px;
+    overflow-wrap: anywhere;
+}
+
+#badges {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.badge {
+    border: 1px solid black;
+    border-radius: 50px;
+    padding: 2px 5px;
+}
+
+select {
+    border-radius: 0;
+}

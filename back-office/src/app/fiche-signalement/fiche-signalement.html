@@ -1,0 +1,151 @@
+@if (signalement()) {
+
+
+<div id="entete">
+    <p>{{signalement().reference}}</p>
+    <h1>{{signalement().sousCategorie}}</h1>
+    <div id="etat" class="row">
+        <p class="pastille">{{signalement().statut}}</p>
+        <p class="pastille">{{signalement().criticite}}</p>
+        @if (signalement().enRetard) {
+        <p class="pastille">Retard</p>
+        }@else {
+        <p class="pastille">Pas de retard</p>
+        }
+    </div>
+</div>
+
+<div id="infoGen">
+    <h1>Information Générales</h1>
+    <hr>
+    <div id="gridInfo">
+        <div>
+            <p>Catégorie</p>
+            <p>{{signalement().categorie}}</p>
+        </div>
+        <div>
+            <p>Quartier</p>
+            <p>{{signalement().quartier}}</p>
+        </div>
+        <div>
+            <p>Adresse</p>
+            <p>{{signalement().adresse}}</p>
+        </div>
+        <div>
+            <p>Agent affecté</p>
+            <p>{{signalement().agent?.nom ?? 'Non affecté'}}</p>
+        </div>
+        <div>
+            <p>Date de création</p>
+            <p>{{toDate(signalement().creeLe) }}</p>
+        </div>
+        <div>
+            <p>Echeance</p>
+            <p>{{toDate(signalement().echeance)}}</p>
+        </div>
+    </div>
+    <hr>
+    <h2>Description</h2>
+    <p>{{signalement().description}}</p>
+    @if (signalement().danger) {
+    <p>Danger !</p>
+    }
+    <p>Nombre de soutiens : {{signalement().nbSoutiens}}</p>
+</div>
+
+<div id="action">
+
+    <h1>Action</h1>
+    @if (peutModifier()) {
+
+
+    @if (signalement().statut == 'NOUVEAU') {
+    <button (click)="changerStatut('PRIS_EN_CHARGE')">Prendre en charge</button>
+    <button (click)="action = 'REJETE'">Rejeter</button>
+    <button (click)="action = 'DOUBLON'">Signaler comme doublon</button>
+    }
+    @else if (signalement().statut == 'PRIS_EN_CHARGE') {
+    <button (click)="changerStatut('EN_COURS')">En cours</button>
+    <button (click)="changerStatut('RESOLU')">Résolu</button>
+    <button (click)="action = 'REJETE'">Rejeter</button>
+    <button (click)="action = 'DOUBLON'">Signaler comme doublon</button>
+    }
+    @else if (signalement().statut == 'EN_COURS') {
+    <button (click)="changerStatut('RESOLU')">Résolu</button>
+    <button (click)="changerStatut('PRIS_EN_CHARGE')">Prendre en charge</button>
+    }
+    @else {
+    <p>Pas d'action pour ce statut</p>
+    }
+
+    @if (action == 'DOUBLON') {
+    <input type="number" [(ngModel)]="doublonDe" placeholder="ID du signalement d'origine">
+    <button [disabled]="!doublonDe" (click)="changerStatut('DOUBLON', undefined, doublonDe!)">Confirmer</button>
+    <button (click)="action = ''">Annuler</button>
+    }
+
+    @if (action == 'REJETE') {
+    <textarea [(ngModel)]="motif" placeholder="Motif du rejet"></textarea>
+    <button [disabled]="motif.length < 10" (click)="changerStatut('REJETE', motif, undefined)">Confirmer</button>
+    <button (click)="action = ''">Annuler</button>
+    }
+    <p>{{labelAction()}}</p>
+    }@else {
+    <p>Ce signalement est affecté à un autre agent</p>
+    }
+</div>
+
+<div id="historiques">
+    <h1>Historique</h1>
+    @for (h of signalement().historique; track $index) {
+    <div class="">
+        <hr>
+
+        <h2>{{$index}} - {{h.statut}}</h2>
+        <p>{{toDate(h.date)}}</p>
+        @if (h.motif) {
+        <p>{{h.motif}}</p>
+        }@else {
+        <p>Pas de motif</p>
+        }
+        <p>{{h.par}}</p>
+        <p>{{h.parNom}}</p>
+        @if (h.surPlace) {
+        <p>Sur place</p>
+        }@else {
+        <p>Pas sur place</p>
+        }
+    </div>
+    }
+    <hr>
+</div>
+
+<div id="commentaires">
+    <h1>Commentaires</h1>
+    @for (com of signalement().commentaires; track $index) {
+    <div class="">
+        <hr>
+        <h2>{{com.par}} - {{com.parNom}}</h2>
+        <p>{{com.texte}}</p>
+
+        <p>{{toDate(com.date)}}</p>
+        @if (com.interne) {
+        <p>Interne</p>
+        }
+    </div>
+    }
+    <hr>
+</div>
+
+@if (signalement().photoUrl) {
+<img [src]="signalement().photoUrl" alt="Photo du signalement">
+}
+
+@if (signalement().photoApresUrl) {
+<img [src]="signalement().photoApresUrl" alt="Photo du signalement apres">
+}
+
+}
+@else {
+    <p>Chargement...</p>
+}

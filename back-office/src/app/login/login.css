@@ -1,0 +1,41 @@
+#container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.input{
+    display: flex;
+    flex-direction: column;
+}
+
+#form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+}
+
+input{
+    border-radius: 0;
+    border: 1px solid black;
+    height: 5dvh;
+    width: 20dvw;
+    font-size: 2dvh;
+}
+
+label{
+    font-size: 2dvh;
+}
+
+button{
+    height: 5dvh;
+    width: 15dvw;
+    font-size: 2dvh;
+}
+
+.labelUtilisateur{
+    color: red;
+}

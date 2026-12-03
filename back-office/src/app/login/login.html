@@ -1,0 +1,21 @@
+<div id="container">
+    <h1>Connexion</h1>
+    <div id="">
+        <form id="form" #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+            <div class="input">
+                <label for="email">Email : </label>
+                <input type="text" name="email" ngModel required>
+            </div>
+            <div class="input">
+                <label for="motDePasse">Mot de passe : </label>
+                <input type="password" name="motDePasse" ngModel required>
+            </div>
+
+            <!-- Désactive le bouton si le formulaire n'est pas valide -->
+            <button type="submit" [disabled]="!loginForm.valid">
+                Login
+            </button>
+            <p class="labelUtilisateur">{{ labelUser() }}</p>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+<div id="container">
+    <div id="filtres">
+        <h1>Liste des signalements !!</h1>
+        <div id="selects">
+            <div class="select">
+                <label for="statut">Statuts</label>
+                <select [(ngModel)]="statutsSelectionnee" (change)="chargerListe()" name="statut" id="statut">
+                    <option value="">-- Statuts --</option>
+                    @for (referentiel of referentiels()?.statuts; track $index) {
+                    <option [value]="referentiel.code">{{referentiel.libelle}}</option>
+                    }
+                </select>
+            </div>
+            <div class="select">
+                <label for="categorie">Catégories</label>
+                <select [(ngModel)]="categorieSelectionnee" (change)="chargerListe()" name="categorie" id="categorie">
+                    <option value="">-- Catégories --</option>
+                    @for (referentiel of referentiels()?.categories; track $index) {
+                    <option [value]="referentiel.code">{{referentiel.libelle}}</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div id="btnNav">
+            <div>
+                <button (click)="chargerListe(-1)" [disabled]="pageActuelle() == 1">Precedent</button>
+                <button (click)="chargerListe(1)" [disabled]="pageActuelle() == nombreDePage()">Suivant</button>
+            </div>
+            <p>{{labelPage()}}</p>
+        </div>
+    </div>
+
+    <div id="listeService">
+        @for (signalement of signalements(); track $index) {
+        <div class="service">
+            <h2>{{signalement.reference}}</h2>
+            <h3 class="desc">{{signalement.description}}</h3>
+            <hr>
+            <div id="badges">
+                <p class="badge">{{signalement.criticite}}</p>
+                <p class="badge">{{signalement.statut}}</p>
+            </div>
+
+            <p>Catégorie : {{signalement.categorie}}</p>
+            @if (signalement.enRetard) {
+            <p>En retard</p>
+            }@else {
+            <p>{{tempsRestant(signalement.echeance)}} jours restant</p>
+            }
+            <a href="/signalement/{{signalement.id}}">Voir fiche</a>
+        </div>
+        }
+    </div>
+</div>
